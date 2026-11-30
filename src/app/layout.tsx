@@ -3,6 +3,7 @@ import { sites } from "@/lib/sites";
 import { skills } from "@/lib/content";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 import AdSenseScript from "@/components/AdSenseScript";
+import RouteScrollReset from "@/components/RouteScrollReset";
 // Cinzel, Manrope, Outfit and Unbounded, self-hosted from public/fonts under their own names (the 3D textures in
 // src/lib/textures.ts draw with these names, so next/font, which renames families, is not used).
 import "./google-fonts.css";
@@ -143,6 +144,7 @@ export default function RootLayout({
         {ADSENSE_CLIENT ? <meta name="google-adsense-account" content={ADSENSE_CLIENT} /> : null}
       </head>
       <body>
+        <RouteScrollReset />
         {ADSENSE_CLIENT ? <AdSenseScript client={ADSENSE_CLIENT} /> : null}
         {children}
       </body>

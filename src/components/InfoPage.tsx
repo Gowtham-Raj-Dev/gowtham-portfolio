@@ -4,6 +4,7 @@ import { networkLinks } from "@/lib/sites";
 /** Plain text page (About, Contact, Privacy): brand link back to the museum, the content, and the page links. */
 export const INFO_LINKS = [
   { href: "/about", label: "About" },
+  { href: "/community", label: "Community" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },
 ];
