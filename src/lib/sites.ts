@@ -222,6 +222,7 @@ export const networkLinks: { label: string; url: string }[] = [
   { label: "VOLTARC: instant HTML5 & 3D cloud arcade", url: "https://voltarc.codelove.in" },
   { label: "Satisfying Video Maker: physics & ASMR studio", url: "https://satisfying-video-maker.codelove.in" },
   { label: "ILoveConvert: free online file & image converters", url: "https://iloveconvert.codelove.in" },
-  { label: "Webly: website analytics & SEO problem fixer", url: "https://webly.codelove.in" },
+  { label: "Webly: website tools — analytics, SEO audit & site checks", url: "https://webly.codelove.in" },
+  { label: "Minisites: free small website builder", url: "https://minisites.codelove.in" },
   { label: "CodeLove Apps for Android", url: "https://apps.codelove.in" },
 ];
