@@ -55,5 +55,30 @@
   "exit": {
     "hash": "bee9ee74d55d",
     "voice": "Despina"
+  },
+  "noiseremover": {
+    "hash": "0f3d484765b2",
+    "voice": "Achernar",
+    "checked": true
+  },
+  "videocut": {
+    "hash": "1dae3523e538",
+    "voice": "Callirrhoe",
+    "checked": false
+  },
+  "webly": {
+    "hash": "f1e164151a2e",
+    "voice": "Enceladus",
+    "checked": false
+  },
+  "videomaker": {
+    "hash": "2dc819956983",
+    "voice": "Autonoe",
+    "checked": false
+  },
+  "voltarc": {
+    "hash": "502698471972",
+    "voice": "Achird",
+    "checked": true
   }
 }
