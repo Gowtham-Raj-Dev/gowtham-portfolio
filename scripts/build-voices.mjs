@@ -21,7 +21,11 @@ const CHECK_MODEL = "gemini-3.8-flash"; // transcribes each take to make sure it
 // comes from the voice name, the accent from the language code.
 const LANG = "en-IN";
 // a different voice for each guide, in room order
-const VOICES = { f: ["Achernar", "Kore", "Leda", "Aoede", "Despina"], m: ["Charon", "Puck", "Orus", "Iapetus", "Algieba", "Fenrir", "Umbriel"] };
+// Only ever append: a voice's place in its list is how the guide in that place keeps it.
+const VOICES = {
+  f: ["Achernar", "Kore", "Leda", "Aoede", "Despina", "Callirrhoe", "Autonoe", "Laomedeia", "Sulafat"],
+  m: ["Charon", "Puck", "Orus", "Iapetus", "Algieba", "Fenrir", "Umbriel", "Enceladus", "Achird", "Sadaltager", "Alnilam"],
+};
 
 function keys() {
   const file = path.join(ROOT, "..", "games.codelove.in", ".env.local");
@@ -139,6 +143,8 @@ async function tts(text, voice, ks) {
 }
 
 const force = process.argv.includes("--force");
+// --only=a,b renders just those rooms (voices are still handed out over every guide, so they don't shift)
+const only = new Set((process.argv.find((a) => a.startsWith("--only="))?.slice(7) ?? "").split(",").filter(Boolean));
 fs.mkdirSync(OUT, { recursive: true });
 const manifestFile = path.join(OUT, "voices.json");
 const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, "utf8")) : {};
@@ -148,6 +154,7 @@ for (const gd of guides()) {
   const voice = VOICES[gd.g][used[gd.g]++ % VOICES[gd.g].length];
   const hash = crypto.createHash("sha1").update(`${MODEL}|${voice}|${LANG}|${gd.line}`).digest("hex").slice(0, 12);
   const file = path.join(OUT, `${gd.id}.wav`);
+  if (only.size && !only.has(gd.id)) continue;
   // a line is done once a take of it passed the check; anything else is recorded again
   if (!force && manifest[gd.id]?.hash === hash && manifest[gd.id]?.checked && fs.existsSync(file)) {
     console.log(`${gd.id}: unchanged`);

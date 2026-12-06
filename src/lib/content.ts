@@ -15,7 +15,7 @@ export const steps = [
 ];
 
 export const stats = [
-  { big: "10", small: "live websites" },
+  { big: "17", small: "live websites" },
   { big: "6.9k", small: "3D model pages" },
   { big: "14+", small: "browser games" },
   { big: "1", small: "developer" },
@@ -87,7 +87,7 @@ export const rooms: Room[] = [
 ];
 
 /** Rooms whose guide is a woman (picks the narration voice). */
-export const femaleGuides = new Set(["codelove", "downloader", "videotogif", "videocut", "utubeflow", "exit"]);
+export const femaleGuides = new Set(["codelove", "downloader", "videotogif", "videocut", "utubeflow", "exit", "videomaker", "iloveconvert", "minisites"]);
 
 /** What the guide standing in each room says (model in /public/models/guides/<room id>.glb). */
 export const guides: Record<string, { name: string; line: string }> = {
@@ -123,10 +123,6 @@ export const guides: Record<string, { name: string; line: string }> = {
     name: "Sanjay",
     line: "Video to Images pulls frames out of a video, saves the audio as an MP3, or resizes the video to 1080p, 720p or 480p. Everything stays private on your device.",
   },
-  videocut: {
-    name: "Nithya",
-    line: "Video Cut is a free video shorts cutter right inside your browser. Trim exact timestamps and export vertical 9:16 Shorts and Reels with no uploads and no watermark.",
-  },
   utubeflow: {
     name: "Kavya",
     line: "UTubeFlow is a free YouTube automation workflow. Plan your content calendar, make videos step by step, and publish them on a schedule, without paying every month.",
@@ -142,5 +138,39 @@ export const guides: Record<string, { name: string; line: string }> = {
   exit: {
     name: "Anu",
     line: "Thanks for walking through! If you have an idea or a project, message Gowtham on WhatsApp, or write to gowtham at codelove dot in. When you're ready, step outside through the big doors.",
+  },
+  // Rooms added later stay below exit: scripts/build-voices.mjs hands out voices in this order,
+  // so a new guide placed above would change the voice of every guide after it.
+  videocut: {
+    name: "Nithya",
+    line: "Video Cut is a free video shorts cutter right inside your browser. Trim exact timestamps and export vertical 9:16 Shorts and Reels with no uploads and no watermark.",
+  },
+  webly: {
+    name: "Ravi",
+    line: "Webly puts Google Analytics, Search Console and AdSense for all your websites on one screen. It runs a thirty point SEO and speed audit, and gives you copy-paste code to fix every problem it finds.",
+  },
+  videomaker: {
+    name: "Swathi",
+    line: "Video Maker turns a script into a talking cartoon video. Type the dialogue, pick from sixty-six characters, and they act it out with AI voices, lip sync and subtitles, in Tamil, Telugu, Hindi or English.",
+  },
+  voltarc: {
+    name: "Surya",
+    line: "VOLTARC is an instant-play cloud arcade with more than three thousand browser games. Action, racing, puzzles and 3D, every one starts in a single click, on a phone or a computer, with nothing to download.",
+  },
+  satisfying: {
+    name: "Arjun",
+    line: "Satisfying Video Maker is a physics playground. Pick one of ninety-seven simulations, like marble races and bouncing balls, change the colours and the sounds, and export a smooth sixty FPS video with no watermark.",
+  },
+  iloveconvert: {
+    name: "Lakshmi",
+    line: "ILoveConvert has fifty-four free tools in one place, for images, PDFs, code, text, colours and QR codes. Every file is converted right here in your browser, so nothing is uploaded and you don't need an account.",
+  },
+  minisites: {
+    name: "Deepa",
+    line: "Minisites builds you a real small website in minutes, at minisites dot codelove dot in slash your name. Add products, photos, reviews and FAQs, and design the phone and desktop layouts separately.",
+  },
+  apps: {
+    name: "Vijay",
+    line: "CodeLove Apps is where Gowtham's Android apps live. The 3D games and tools from these rooms are all here as free APK downloads, from Patti Veedu and Turbo Karts to Video Cut and JavaPlay.",
   },
 };

@@ -44,7 +44,7 @@ body {
 }
 /* The scroll length of the walk */
 .track {
-  height: 2400vh;
+  height: 3400vh; /* ~170vh of scroll per room (20 rooms) */
 }
 
 .btn {

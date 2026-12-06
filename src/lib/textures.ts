@@ -603,26 +603,37 @@ export function networkPanel(list: Site[], logos: (HTMLImageElement | null)[]) {
   ctx.fillStyle = TEXT;
   ctx.font = `800 96px ${DISPLAY}`;
   ctx.fillText("The CodeLove network", 104, 250);
+  // Up to 9 sites fill a 3×3 grid of big cards; more switch to 4 columns of smaller cards so every
+  // row stays inside the panel.
+  const cols = list.length > 9 ? 4 : 3;
+  const rows = Math.ceil(list.length / cols);
+  const gap = 24;
+  const cw = (W - 220 - gap * (cols - 1)) / cols;
+  const pitch = Math.min(210, (H - 300 - 50) / rows);
+  const ch = pitch - gap;
+  const logo = ch - 40;
   list.forEach((s, i) => {
-    const x = 110 + (i % 3) * 620;
-    const y = 330 + Math.floor(i / 3) * 210;
+    const x = 110 + (i % cols) * (cw + gap);
+    const y = 300 + Math.floor(i / cols) * pitch;
     ctx.fillStyle = "#ffffff0d";
-    round(ctx, x, y, 580, 170, 26);
+    round(ctx, x, y, cw, ch, 22);
     ctx.fill();
     const img = logos[i];
     if (img) {
       ctx.save();
-      round(ctx, x + 26, y + 30, 110, 110, 24);
+      round(ctx, x + 20, y + 20, logo, logo, logo * 0.22);
       ctx.clip();
-      ctx.drawImage(img, x + 26, y + 30, 110, 110);
+      ctx.drawImage(img, x + 20, y + 20, logo, logo);
       ctx.restore();
     }
+    const tx = x + logo + 44;
+    const tw = cw - logo - 64;
     ctx.fillStyle = TEXT;
-    fit(ctx, s.name, (px) => `700 ${px}px ${DISPLAY}`, 38, 400);
-    ctx.fillText(s.name, x + 160, y + 80);
+    fit(ctx, s.name, (px) => `700 ${px}px ${DISPLAY}`, Math.round(ch * 0.27), tw);
+    ctx.fillText(s.name, tx, y + ch * 0.47, tw);
     ctx.fillStyle = s.accent;
-    fit(ctx, s.domain, (px) => `500 ${px}px ${BODY}`, 30, 400);
-    ctx.fillText(s.domain, x + 160, y + 128);
+    fit(ctx, s.domain, (px) => `500 ${px}px ${BODY}`, Math.round(ch * 0.2), tw);
+    ctx.fillText(s.domain, tx, y + ch * 0.78, tw); // maxWidth squeezes the longest domains
   });
   return c;
 }

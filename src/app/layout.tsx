@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     locale: "en_IN",
     firstName: "Gowtham",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "GOWTHAM · Creative web developer · Founder of CodeLove, with his ten live websites" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "GOWTHAM · Creative web developer · Founder of CodeLove, with his live websites" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -65,7 +65,7 @@ export const viewport: Viewport = {
   themeColor: "#07080b",
 };
 
-// Tells search engines who Gowtham is: a person, the founder of CodeLove, and the nine sites he made.
+// Tells search engines who Gowtham is: a person, the founder of CodeLove, and every site he made.
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [

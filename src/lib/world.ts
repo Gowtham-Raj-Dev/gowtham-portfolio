@@ -20,7 +20,8 @@ const DIRS = [
   [-1, 0],
 ] as const; // N E S W
 // Exit wall of each room. Alternating E/W with N in between makes a snake that never overlaps.
-const EXITS = [1, 0, 3, 0, 1, 0, 3, 0, 1, 0, 3, 0, 1];
+// The pattern repeats, so it covers any number of rooms (the last room's exit is the terrace door).
+const exitOf = (i: number) => [1, 0, 3, 0][i % 4];
 const CL = 7; // corridor length
 const DW = 4; // door width
 const DH = 4.6; // door height
@@ -50,6 +51,13 @@ const THEMES: Record<string, Theme> = {
   videocut: { wall: "#29140d", floor: "grid", f1: "#170b06", f2: "#6b2b12", ceil: "#170a05", trim: "#f97316" },
   utubeflow: { wall: "#16301f", floor: "wood", f1: "#6a4a2c", f2: "#46301b", ceil: "#0f2018", trim: "#34d399" },
   javaplay: { wall: "#33200e", floor: "checker", f1: "#1c130a", f2: "#6a3c12", ceil: "#1a1008", trim: "#ff8a1f" },
+  voltarc: { wall: "#1a0d11", floor: "checker", f1: "#0c0709", f2: "#4a1220", ceil: "#0d0608", trim: "#ff1e42" },
+  minisites: { wall: "#1c1d3a", floor: "wood", f1: "#5a4632", f2: "#3e2f21", ceil: "#12132a", trim: "#6366f1" },
+  satisfying: { wall: "#141611", floor: "grid", f1: "#0a0b08", f2: "#3f5512", ceil: "#0b0c09", trim: "#a3e635" },
+  videomaker: { wall: "#f1e7d8", floor: "wood", f1: "#c99a6b", f2: "#a87a4f", ceil: "#faf5ec", trim: "#ff5b24" },
+  iloveconvert: { wall: "#1a1930", floor: "marble", f1: "#14131f", f2: "#4a4580", ceil: "#100f1c", trim: "#7c70ff" },
+  webly: { wall: "#eceef7", floor: "concrete", f1: "#d6d9e4", f2: "#bfc3d2", ceil: "#f8f9fc", trim: "#7c3aed" },
+  apps: { wall: "#0f2235", floor: "carpet", f1: "#0a1724", f2: "#1d4f7a", ceil: "#0a1622", trim: "#0ea5e9" },
   workshop: { wall: "#45464a", floor: "concrete", f1: "#6a6b6e", f2: "#58595c", ceil: "#2a2b2e", trim: "#22d3ee" },
   exit: GOLD_ROOM,
 };
@@ -86,6 +94,13 @@ const DECOR: Record<string, Decor[]> = {
   videocut: [...desk(0), ...desk(4), sofa(7), plant(8), plant(9), plant(3)],
   utubeflow: [plant(0, 2), plant(3, 2), plant(4, 2), plant(7, 2), plant(8, 2.2), plant(9, 2.2), plant(11, 2.2), sofa(1)],
   javaplay: [...desk(0), ...desk(3), plant(8), plant(9), sofa(5)],
+  voltarc: [...desk(4), sofa(0), sofa(3), plant(7), plant(8), plant(9)],
+  minisites: [...desk(0), ...desk(7), sofa(4), plant(3), plant(8), plant(9)],
+  satisfying: [...desk(4), plant(0), plant(3), plant(8, 2), plant(9, 2), { m: "avatar-show__arm-chair", h: 0.95, slot: 11 }],
+  videomaker: [...desk(0), ...desk(3), sofa(7), plant(4), plant(8), plant(9)],
+  iloveconvert: [...desk(0), ...desk(4), plant(3), plant(7), plant(8), plant(9), { m: "avatar-show__arm-chair", h: 0.95, slot: 11 }],
+  webly: [...desk(0), ...desk(3), ...desk(4), plant(7), plant(8), plant(9)],
+  apps: [...desk(7), sofa(0), sofa(3), plant(4), plant(8), plant(9)],
   workshop: [...desk(0), ...desk(3), sofa(4), plant(7), plant(9), { m: "avatar-show__arm-chair", h: 0.95, slot: 8 }],
   exit: [sofa(0), sofa(3), plant(1), plant(2), plant(8, 2), plant(9, 2)],
 };
@@ -272,8 +287,8 @@ export async function createWorld(canvas: HTMLCanvasElement, ev: WorldEvents): P
       const p = placed[i - 1];
       c.copy(p.c).addScaledVector(dv(p.x), p.S / 2 + CL + S / 2);
     }
-    const e = i === 0 ? 2 : (EXITS[i - 1] + 2) % 4;
-    const x = EXITS[i];
+    const e = i === 0 ? 2 : (exitOf(i - 1) + 2) % 4;
+    const x = exitOf(i);
     // Take the long way round the pillar: past the two walls that have no door.
     const [A, B] = (e + 1) % 4 === x ? [(e + 3) % 4, (e + 2) % 4] : [(e + 1) % 4, (e + 2) % 4];
     const group = new THREE.Group();

@@ -6,35 +6,43 @@
   },
   "codelove": {
     "hash": "6a2869b1391f",
-    "voice": "Achernar"
+    "voice": "Achernar",
+    "checked": true
   },
   "models": {
     "hash": "133d9ae6e0d8",
-    "voice": "Puck"
+    "voice": "Puck",
+    "checked": false
   },
   "games": {
-    "hash": "4311f4d7dbca",
-    "voice": "Orus"
+    "hash": "7e7b9251c495",
+    "voice": "Orus",
+    "checked": true
   },
   "downloader": {
-    "hash": "598399d3b578",
-    "voice": "Kore"
+    "hash": "4010371b8077",
+    "voice": "Kore",
+    "checked": true
   },
   "linkinbio": {
-    "hash": "fe23f4f7c6b7",
-    "voice": "Iapetus"
+    "hash": "7aff1248910c",
+    "voice": "Iapetus",
+    "checked": true
   },
   "videotogif": {
-    "hash": "e42b93ab7173",
-    "voice": "Leda"
+    "hash": "2c95d12d38c9",
+    "voice": "Leda",
+    "checked": true
   },
   "videotoimages": {
-    "hash": "01c2f167187a",
-    "voice": "Algieba"
+    "hash": "ff6159b4b5cb",
+    "voice": "Algieba",
+    "checked": true
   },
   "utubeflow": {
-    "hash": "7ed891d737fd",
-    "voice": "Aoede"
+    "hash": "874b2749d0d1",
+    "voice": "Aoede",
+    "checked": false
   },
   "javaplay": {
     "hash": "6e910f704f89",
