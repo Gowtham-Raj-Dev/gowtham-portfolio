@@ -80,5 +80,10 @@
     "hash": "502698471972",
     "voice": "Achird",
     "checked": true
+  },
+  "satisfying": {
+    "hash": "9161364cd864",
+    "voice": "Sadaltager",
+    "checked": false
   }
 }
