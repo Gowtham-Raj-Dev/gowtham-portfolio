@@ -306,6 +306,23 @@ export const sites: Site[] = [
     shot: "/shots/apps.jpg",
     accent: "#0ea5e9",
   },
+  {
+    key: "noiseremover",
+    name: "Noise Remover",
+    url: "https://noiseremover.codelove.in",
+    domain: "noiseremover.codelove.in",
+    tagline: "Free AI noise remover and audio tools, right in the browser.",
+    blurb: "Noise Remover cleans fan, AC, hum, hiss and traffic noise from voice and video with the DeepFilterNet3 AI on your own device, then lets you enhance, cut, split, join and convert audio. Nothing is uploaded.",
+    features: ["AI background noise removal", "Voice enhancer with loudness", "Video noise remover", "Cut, split & join editor", "Audio converter"],
+    numbers: [
+      { big: "7", small: "audio tools" },
+      { big: "0", small: "uploads" },
+    ],
+    tags: ["Next.js", "WebAssembly", "AI audio"],
+    logo: "/logos/noiseremover.png",
+    shot: "/shots/noiseremover.jpg",
+    accent: "#fbbf24",
+  },
 ];
 
 /** Every site of the CodeLove network with descriptive anchor text, for the crawlable footers (the museum rooms use `sites`). */
@@ -327,4 +344,5 @@ export const networkLinks: { label: string; url: string }[] = [
   { label: "Webly: website tools — analytics, SEO audit & site checks", url: "https://webly.codelove.in" },
   { label: "Minisites: free small website builder", url: "https://minisites.codelove.in" },
   { label: "CodeLove Apps for Android", url: "https://apps.codelove.in" },
+  { label: "Noise Remover: free AI noise remover & audio tools", url: "https://noiseremover.codelove.in" },
 ];

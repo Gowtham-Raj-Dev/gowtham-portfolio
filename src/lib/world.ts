@@ -58,6 +58,7 @@ const THEMES: Record<string, Theme> = {
   iloveconvert: { wall: "#1a1930", floor: "marble", f1: "#14131f", f2: "#4a4580", ceil: "#100f1c", trim: "#7c70ff" },
   webly: { wall: "#eceef7", floor: "concrete", f1: "#d6d9e4", f2: "#bfc3d2", ceil: "#f8f9fc", trim: "#7c3aed" },
   apps: { wall: "#0f2235", floor: "carpet", f1: "#0a1724", f2: "#1d4f7a", ceil: "#0a1622", trim: "#0ea5e9" },
+  noiseremover: { wall: "#1f1f22", floor: "carpet", f1: "#151517", f2: "#34343a", ceil: "#141416", trim: "#fbbf24" },
   workshop: { wall: "#45464a", floor: "concrete", f1: "#6a6b6e", f2: "#58595c", ceil: "#2a2b2e", trim: "#22d3ee" },
   exit: GOLD_ROOM,
 };
@@ -101,6 +102,7 @@ const DECOR: Record<string, Decor[]> = {
   iloveconvert: [...desk(0), ...desk(4), plant(3), plant(7), plant(8), plant(9), { m: "avatar-show__arm-chair", h: 0.95, slot: 11 }],
   webly: [...desk(0), ...desk(3), ...desk(4), plant(7), plant(8), plant(9)],
   apps: [...desk(7), sofa(0), sofa(3), plant(4), plant(8), plant(9)],
+  noiseremover: [...desk(0), ...desk(4), sofa(3), plant(7), plant(8), plant(9)],
   workshop: [...desk(0), ...desk(3), sofa(4), plant(7), plant(9), { m: "avatar-show__arm-chair", h: 0.95, slot: 8 }],
   exit: [sofa(0), sofa(3), plant(1), plant(2), plant(8, 2), plant(9, 2)],
 };

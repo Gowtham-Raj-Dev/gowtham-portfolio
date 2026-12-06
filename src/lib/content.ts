@@ -87,7 +87,7 @@ export const rooms: Room[] = [
 ];
 
 /** Rooms whose guide is a woman (picks the narration voice). */
-export const femaleGuides = new Set(["codelove", "downloader", "videotogif", "videocut", "utubeflow", "exit", "videomaker", "iloveconvert", "minisites"]);
+export const femaleGuides = new Set(["codelove", "downloader", "videotogif", "videocut", "utubeflow", "exit", "videomaker", "iloveconvert", "minisites", "noiseremover"]);
 
 /** What the guide standing in each room says (model in /public/models/guides/<room id>.glb). */
 export const guides: Record<string, { name: string; line: string }> = {
@@ -172,5 +172,9 @@ export const guides: Record<string, { name: string; line: string }> = {
   apps: {
     name: "Vijay",
     line: "CodeLove Apps is where Gowtham's Android apps live. The 3D games and tools from these rooms are all here as free APK downloads, from Patti Veedu and Turbo Karts to Video Cut and JavaPlay.",
+  },
+  noiseremover: {
+    name: "Nila",
+    line: "Noise Remover cleans your voice recordings. An AI model runs right in the browser and takes out fan, AC, hum and traffic noise, so nothing is uploaded. It can also enhance a voice for YouTube, clean the sound of a video, and cut, split, join or convert audio.",
   },
 };
