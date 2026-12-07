@@ -163,7 +163,7 @@ export const guides: Record<string, { name: string; line: string }> = {
   },
   iloveconvert: {
     name: "Lakshmi",
-    line: "ILoveConvert has fifty-four free tools in one place, for images, PDFs, code, text, colours and QR codes. Every file is converted right here in your browser, so nothing is uploaded and you don't need an account.",
+    line: "CodeLove Toolkit has fifty-four free tools in one place, for images, PDFs, code, text, colours and QR codes. Every file is converted right here in your browser, so nothing is uploaded and you don't need an account.",
   },
   minisites: {
     name: "Deepa",
