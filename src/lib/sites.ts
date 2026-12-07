@@ -345,4 +345,6 @@ export const networkLinks: { label: string; url: string }[] = [
   { label: "Minisites: free small website builder", url: "https://minisites.codelove.in" },
   { label: "CodeLove Apps for Android", url: "https://apps.codelove.in" },
   { label: "Noise Remover: free AI noise remover & audio tools", url: "https://noiseremover.codelove.in" },
+  { label: "Audio to Text: free audio & video to text with timestamps", url: "https://audiototext.codelove.in" },
+  { label: "Audio Translator: Tamil audio & video to English text and voice", url: "https://audiotranslator.codelove.in" },
 ];
