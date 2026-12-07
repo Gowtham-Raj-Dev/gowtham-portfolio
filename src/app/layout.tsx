@@ -10,6 +10,8 @@ import "./google-fonts.css";
 import "./globals.css";
 
 const SITE = "https://gowtham.codelove.in";
+// Google Analytics 4 property for gowtham.codelove.in
+const GA_ID = "G-CWT7GZQVP4";
 const TITLE = "Gowtham — Creative Web Developer & Three.js 3D Portfolio";
 const DESCRIPTION =
   "Gowtham (Gowthamraj), creative web developer and founder of CodeLove. Walk through his three.js 3D portfolio: Video Cut, free 3D models and 14+ games.";
@@ -140,6 +142,13 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* CodeLove Analytics (admin.codelove.in) */}
         <script defer src="https://admin.codelove.in/t.js" />
+        {/* Google Analytics 4: this site's own property */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`,
+          }}
+        />
         {/* Google AdSense — only once a publisher ID is set in src/lib/adsense.ts; the tag itself loads after hydration */}
         {ADSENSE_CLIENT ? <meta name="google-adsense-account" content={ADSENSE_CLIENT} /> : null}
       </head>
